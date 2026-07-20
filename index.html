@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Stack — PDF Merger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;450;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" integrity="sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"></div>
+      <div>
+        <h1>Stack</h1>
+        <div class="tagline">Merge PDFs in the order you choose — right in your browser.</div>
+      </div>
+    </div>
+    <div class="totals">
+      <div class="stat"><div class="n" id="fileCount">0</div><div class="l">Files</div></div>
+      <div class="stat"><div class="n" id="pageCount">0</div><div class="l">Pages</div></div>
+    </div>
+  </header>
+
+  <div class="drop" id="drop" tabindex="0" role="button" aria-label="Add PDF files">
+    <div class="big">Drop PDFs here</div>
+    <div class="small">or pick them from your device — nothing leaves your computer</div>
+    <span class="btn-pick">Choose files</span>
+    <input type="file" id="fileInput" accept="application/pdf,.pdf" multiple />
+  </div>
+
+  <div class="section-label">Order of the merge</div>
+  <ul class="list" id="list"></ul>
+  <div class="empty" id="empty">No PDFs yet. Add a few above, then drag them (or use &uarr; &darr;) to set the order.</div>
+
+  <div class="actions">
+    <button class="merge" id="mergeBtn" disabled>Add PDFs to merge</button>
+    <button class="clear" id="clearBtn" disabled>Clear all</button>
+  </div>
+  <div class="status" id="status"></div>
+
+  <footer>
+    Runs entirely offline in your browser · built with pdf-lib.<br/>
+    Save these files together to host free on GitHub Pages.
+  </footer>
+</div>
+</body>
+</html>
